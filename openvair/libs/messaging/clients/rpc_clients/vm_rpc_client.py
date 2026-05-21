@@ -134,6 +134,21 @@ class VMServiceLayerRPCClient(VMServiceLayerProtocolInterface):
         )
         return result
 
+    def restart_vm(self, data: dict) -> dict:
+        """Restart a VM.
+
+        Args:
+            data (dict): Data containing the VM ID.
+
+        Returns:
+            dict: Serialized VM data.
+        """
+        result: dict = self.service_rpc_client.call(
+            VMServiceLayerProtocolInterface.restart_vm.__name__,
+            data_for_method=data,
+        )
+        return result
+
     def edit_vm(self, edit_info: dict) -> dict:
         """Edit an existing VM.
 

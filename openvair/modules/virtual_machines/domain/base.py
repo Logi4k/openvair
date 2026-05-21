@@ -68,6 +68,16 @@ class BaseVMDriver:
         pass
 
     @abc.abstractmethod
+    def restart(self) -> dict:
+        """Restart the virtual machine.
+
+        Returns:
+            dict: A dictionary containing the result of the restart
+            operation.
+        """
+        pass
+
+    @abc.abstractmethod
     def vnc(self) -> dict:
         """Start a VNC session for the virtual machine.
 
@@ -154,6 +164,20 @@ class BaseLibvirtDriver(BaseVMDriver):
 
         Returns:
             Dict: A dictionary containing the result of the turn-off
+            operation.
+
+        Raises:
+            NotImplementedError: If the method is not implemented.
+        """
+        raise NotImplementedError
+
+    def restart(self) -> dict:
+        """Restart the virtual machine.
+
+        This method should be implemented by subclasses.
+
+        Returns:
+            dict: A dictionary containing the result of the restart
             operation.
 
         Raises:

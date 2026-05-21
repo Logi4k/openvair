@@ -84,6 +84,17 @@ class VMServiceLayerProtocolInterface(Protocol):
         """
         ...
 
+    def restart_vm(self, data: dict) -> dict:
+        """Restart a VM.
+
+        Args:
+            data (dict): Data containing the VM ID.
+
+        Returns:
+            dict: Serialized VM data.
+        """
+        ...
+
     def edit_vm(self, edit_info: dict) -> dict:
         """Edit an existing VM.
 
